@@ -67,7 +67,7 @@ export default function AuditLogPage() {
                         {log.reason || 'No description provided'}
                       </p>
                       <p className="text-xs text-muted-foreground mt-1">
-                        {new Date(log.timestamp).toLocaleString()}
+                        {log.timestamp ? new Date(log.timestamp).toLocaleString() : 'No timestamp'}
                       </p>
                     </div>
                   </div>
