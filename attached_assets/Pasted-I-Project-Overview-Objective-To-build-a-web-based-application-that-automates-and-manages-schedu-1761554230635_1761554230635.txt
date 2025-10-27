@@ -1,0 +1,126 @@
+I. Project Overview
+
+Objective: To build a web-based application that automates and manages scheduling for physicians, residents, and medical students in an academic medical setting, ensuring ACGME duty-hour compliance, balancing clinical and academic activities, and promoting fairness and transparency.
+Platform: Primary Web Application with mandatory mobile-responsive design for all users.
+Target Users: Chief Resident, Unit Head, Program Director, Department Head, Academic Year Coordinator, Administrative Staff, Attending Physician, Resident, and Medical Student.
+
+II. Functional Requirements (FR)
+
+
+FR-1: User, Role, and Data Administration
+
+ID
+Requirement
+Responsibility
+FR-1.1
+User Onboarding: Support bulk upload (CSV/Excel) of staff and students for profile creation and initial role/unit assignment.
+Admin Staff
+FR-1.2
+Role/Unit Assignment: Allow Admin Staff to assign/reassign users to Departments, Units, and Academic Years to enforce the approval hierarchy.
+Admin Staff
+FR-1.3
+User Lifecycle: Admin Staff must be able to Deactivate users while retaining all historical schedule data for auditing purposes.
+Admin Staff
+FR-1.4
+Leave Input: Users must input leave as either Proposed or Approved. Approved leave is an immutable constraint in the scheduler.
+Resident/Staff
+
+
+FR-2: Shift Template & Constraint Definition
+
+ID
+Requirement
+Responsibility
+FR-2.1
+Template Definition: Admin Staff must define Shift Templates including Title, Start/End Time, Type (Clinical/Academic), and Staffing Requirements (Role + Quantity, e.g., 1 Senior Resident).
+Admin Staff
+FR-2.2
+Hard Constraint Engine: The system must include hard-coded logic for ACGME Duty-Hour Rules (e.g., 80h/week max, 24h max shift) to prevent schedule publication upon violation. Tracking only total shift length is sufficient.
+System Core
+FR-2.3
+Custom Soft Constraints: The Admin Staff must be able to define, edit, and prioritize custom soft constraints (e.g., max consecutive night shifts, minimum time off) via a configuration interface.
+Admin Staff
+
+
+FR-3: Scheduling and Generation
+
+ID
+Requirement
+Responsibility
+FR-3.1
+Auto-Propose: The system must generate an Auto-Propose Schedule for a defined period, balancing staffing needs, hard rules, and minimizing soft constraint violations.
+Chief Resident
+FR-3.2
+Fixed Time Constraints: The scheduler must prevent conflicts where a Resident is scheduled for an Academic Activity and an overlapping Fixed Clinic (even by 15 minutes).
+System Core
+FR-3.3
+Visibility: The availability/current assignments of all relevant staff must be displayed to the user creating or editing the schedule.
+Chief Resident
+FR-3.4
+Academic Scheduling: The Academic Year Coordinator must be able to schedule Medical Students for academic activities and propose Attending Supervisors.
+Academic Year Coordinator
+
+
+FR-4: Workflow and Approval
+
+ID
+Requirement
+Approval Workflow
+FR-4.1
+Multi-Stage Approval: The system must enforce the following sequence: Chief Resident $\rightarrow$ (Unit Head and Academic Year Coordinator in parallel) $\rightarrow$ Department Head (Final Approval).
+System Core
+FR-4.2
+Status Tracking: The schedule must have clear status indicators (Draft, Submitted, Approved, Final Approved).
+System Core
+FR-4.3
+Override/Logging: The Program Director must be able to override duty-hour violations for exceptions, with the action and reason logged for audit.
+Program Director
+
+
+FR-5: Shift Swap and Audit
+
+ID
+Requirement
+Responsibility
+FR-5.1
+Automated Swap: Residents can request a swap, and the system automatically validates against qualifications, academic activities, and duty-hour rules before requiring final manager approval (if necessary).
+Resident
+FR-5.2
+Audit Trail: The system must log the specific details of any schedule change made after final approval, capturing who, what, when, and why (required reason for change).
+System Core
+
+
+III. User Interface (UI) and Experience (UX)
+
+UI-1: Scheduling Views: The Chief Resident's interface must provide both a Gantt-chart-style timeline (user-centric) and a traditional calendar view (day-centric).
+UI-2: Conflict Display: The UI must use color-coding and warning flags to prominently display any soft constraint violations for manual correction.
+UI-3: Mobile Responsiveness: The entire application must be built with a mobile-responsive design to ensure usability across mobile browsers for all roles.
+
+IV. Non-Functional Requirements (NFR)
+
+
+NFR-1: Technical Stack and Architecture
+
+Frontend: React.js (or similar modern framework) with a clean, responsive component library (e.g., Material-UI, Ant Design).
+Backend: Node.js with Express.js or Python with FastAPI to handle business logic and the complex scheduling algorithm.
+Database: Supabase (PostgreSQL-based) with clear tables for users, schedules, shift_types, academic_events, and swap_requests.
+
+NFR-2: Environment and Deployment
+
+Environments: A minimum of two environments is required: Development/Test (Staging) and Production.
+Deployment Pipeline: Must support reliable deployment and configuration management across the environments.
+
+NFR-3: Integration and Data
+
+Data Migration: The system requires a mechanism for a one-time bulk migration of user profiles from existing spreadsheet data.
+Schedule Export: The system must generate an iCal/ICS calendar feed for the overall schedule or personal schedules, allowing users to import data into external calendars like Outlook or Google Calendar.
+
+NFR-4: Performance and Security
+
+Performance: Schedule generation time (Auto-Propose) should be optimized (Target: $\le 5$ seconds for typical planning periods).
+Security: Authentication and Authorization must be robust, enforcing the strict hierarchy. Data handling must adhere to relevant security protocols for sensitive non-patient PII (Physician/Staff Information).
+
+NFR-5: Notifications
+
+Custom Alerts: The system must support email and/or in-app notifications for critical events (e.g., Schedule Published, Swap Approved).
+Shift Reminders: Users must be able to configure and toggle the timing of automated shift reminders (e.g., 30 mins, 1 hour, 1 day prior).

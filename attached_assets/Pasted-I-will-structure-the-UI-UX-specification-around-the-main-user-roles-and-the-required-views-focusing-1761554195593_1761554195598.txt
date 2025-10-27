@@ -1,0 +1,95 @@
+I will structure the UI/UX specification around the main user roles and the required views, focusing on responsiveness and the handling of complexity (like conflicts and multi-view scheduling).
+
+🎨 UI/UX Design and Flow Specification
+
+The overall design philosophy is to create a professional, efficient, and data-dense application suitable for a medical academic environment, prioritizing clarity and responsiveness.
+
+I. General Design Principles
+
+Aesthetics: Professional, clean, and high-contrast design (using Material-UI or Ant Design as base). Use a palette with clear indicators for shift types (e.g., Clinical, Academic, On-Call, Leave).
+Responsiveness (Mobile-First): All dashboards and views must be fully responsive, ensuring core functionality (viewing schedule, requesting swap, approving leave) is easily accessible on mobile devices.
+Information Density: Use tables, compact lists, and clear headers to display complex scheduling data without overwhelming the user.
+
+II. Core Application Flows
+
+
+Flow 1: Administrative Staff Setup (Configuration)
+
+This flow is dedicated to setting up the foundational data before scheduling can begin.
+Step
+View/Screen
+Key Interactions & Elements
+User Management
+Staff/Student List
+Filterable table showing all users (Name, Role, Unit, Status). Action: Button to initiate Bulk Upload. Action: Edit User opens a form to change roles/units.
+Bulk Upload
+Modal/Form
+File upload component (CSV/Excel). Display upload progress and list of errors/warnings (e.g., duplicate users).
+Shift Templates
+Template Definition
+Form fields for Title, Type, Start Time, End Time. Section to define Staffing Requirements (Role dropdown, Quantity input).
+Constraint Setup
+Soft Constraint Editor
+List of defined soft constraints. Form to Add New Constraint (e.g., rule type, value, priority slider: High/Medium/Low).
+
+
+Flow 2: Chief Resident Schedule Generation (The Core Task)
+
+This flow is complex, requiring multiple views and immediate feedback on rule violations.
+Step
+View/Screen
+Key Interactions & Elements
+1. Schedule View Toggle (UI-1)
+Scheduling Dashboard
+Prominent toggle button to switch between: A) Gantt Timeline View (user-centric) and B) Traditional Calendar View (day-centric).
+2. Auto-Propose
+Control Panel
+Button: Auto-Propose Schedule. Input field for Start/End Date of the block.
+3. Manual Editing
+Schedule Grid/Calendar
+Drag-and-drop functionality to move or assign unassigned shifts. Right-click or modal to edit shift details (e.g., assign backup).
+4. Constraint Feedback (UI-2)
+In-Line Indicators
+Color-coding (e.g., Red) and warning icons on shifts that violate a Hard Constraint (ACGME). Yellow/Orange indicators on users/shifts violating Soft Constraints.
+5. Validation
+Side Panel
+Dedicated panel showing a list of all current Hard (blocking) and Soft (warning) violations. Button: Run Validator (FR-2.2).
+6. Submission
+Control Panel
+Button: Submit for Approval. Triggers notification to the next required approver (Unit Head/Program Director).
+
+
+III. Role-Specific Dashboards and Views
+
+
+1. Resident/Student Dashboard
+
+Priority: Mobile-first, focused on immediate, personalized data.
+Key Views:
+My Schedule: Default view, clear calendar/list showing only the user's upcoming shifts.
+Fairness Dashboard: Simple bar chart comparing the user's assignment count (Weekend, Night, Holiday shifts) against the Peer Average in their Unit/Year.
+Getty Images
+
+
+
+* **Swap/Leave Hub:** List of current requests, status updates, and a form to initiate a new **Swap Request** (selecting the shift and proposed partner/taker).
+* **Settings:** Toggle switches for **Notification Preferences** (On/Off) and time selection (30m, 1h, 1 day prior).
+
+
+
+2. Approver Dashboards (Unit Head, Program Director, Department Head)
+
+Priority: Focus on review and action.
+Key Views:
+Approval Queue: Filterable list showing all schedules/sub-schedules pending their approval level (e.g., Pending Unit Head Review).
+Review View: When reviewing a schedule, the display must clearly show the associated Hard and Soft Constraint violation reports to inform the decision.
+Action: Prominent Approve Schedule and Reject Schedule buttons (Rejection requires a mandatory text input for the reason).
+
+3. Audit and Reporting View
+
+Priority: Data integrity and export capabilities.
+Key Views:
+Audit Log: Filterable table showing all post-publication changes (User, Timestamp, Shift ID, Previous Value, New Value, Reason).
+Compliance Reports: Dedicated section to generate and export the historical ACGME Compliance Report for selected time periods.
+Calendar Export: Prominent button to Export iCal Feed for the overall schedule.
+This UI/UX specification, combined with the Functional and Technical Requirements, provides a comprehensive blueprint for the development team.
