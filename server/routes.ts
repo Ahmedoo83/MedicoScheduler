@@ -28,11 +28,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create user
   app.post('/api/users', async (req: Request, res: Response) => {
     try {
-      const userData = insertUserSchema.parse(req.body);
+      // Accept either camelCase or snake_case from clients and provide sensible defaults
+      const body = req.body || {};
+      const normalized = {
+        email: body.email || body.email_address || null,
+        firstName: body.firstName || body.first_name || '',
+        lastName: body.lastName || body.last_name || '',
+        role: body.role || 'resident',
+        departmentId: body.departmentId || body.department_id || null,
+        unitId: body.unitId || body.unit_id || null,
+        academicYearId: body.academicYearId || body.academic_year_id || null,
+        isActive: typeof body.isActive === 'boolean' ? body.isActive : true,
+        supabaseUserId: body.supabaseUserId || body.supabase_user_id || null,
+      };
+
+      const userData = insertUserSchema.parse(normalized);
       const user = await storage.createUser(userData);
       res.status(201).json(user);
     } catch (error: any) {
-      res.status(400).json({ message: error.message });
+      // Zod parse errors can be verbose; return a concise message for missing fields
+      const message = error?.issues ? error.issues.map((i: any) => i.message).join('; ') : error.message;
+      res.status(400).json({ message });
     }
   });
 
